@@ -21,7 +21,6 @@ export async function rootLoader() {
     return { user: null, token: null };
   }
 
-  // Valid token - return user data
   return {
     user, // { userId, email, name, role }
     token, // JWT string
@@ -48,10 +47,9 @@ export async function requireAuth() {
   }
 
   // Valid - return data
+  console.log(user);
   return {
     user,
     token,
-    userId: user.userId, // Convenience
-    role: user.role, // Convenience
   };
 }

@@ -11,9 +11,12 @@ class GraphqlController < ApplicationController
     variables = prepare_variables(params[:variables])
     query = params[:query]
     operation_name = params[:operationName]
+    token = request.headers["Authorization"]&.split(" ")&.last
+    user = extract_user(token)
     context = {
       # Query context goes here, for example:
       # current_user: current_user,
+      user: user
     }
     result = TwitterCloneFullSchema.execute(query, variables: variables, context: context, operation_name: operation_name)
     render json: result
@@ -23,6 +26,16 @@ class GraphqlController < ApplicationController
   end
 
   private
+
+  def extract_user(token)
+    return unless token
+
+    encoded_token = JWT::EncodedToken.new(token)
+    puts encoded_token.verify_signature!(algorithm: 'HS256', key: "1")
+    encoded_token.verify!(signature: {algorithm: 'HS256', key: "1"})
+    user_id = encoded_token.payload["user_id"]
+    User.find(user_id)
+  end
 
   # Handle variables in form data, JSON body, or a blank value
   def prepare_variables(variables_param)

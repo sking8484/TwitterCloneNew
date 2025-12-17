@@ -6,6 +6,7 @@ import CreateUserForm from "../components/CreateUser.jsx";
 import Login from "../components/Login.jsx";
 import { rootLoader, requireAuth } from "../loaders/loaders.js";
 import Feed from "../components/Explore.jsx";
+import User from "../components/User.jsx";
 
 const router = createBrowserRouter([
   {
@@ -27,10 +28,15 @@ const router = createBrowserRouter([
       },
       {
         loader: requireAuth,
+        id: "requireAuth",
         children: [
           {
             path: "feed",
             element: <Feed />,
+          },
+          {
+            path: "users/:id",
+            element: <User />,
           },
         ],
       },

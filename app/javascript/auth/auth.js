@@ -27,10 +27,7 @@ export function getUserFromToken(token) {
   if (!decoded) return null;
 
   return {
-    userId: decoded.userId,
-    email: decoded.email,
-    name: decoded.name,
-    role: decoded.role,
+    userId: decoded.user_id,
   };
 }
 
@@ -40,11 +37,4 @@ export function getToken() {
 
 export function removeToken() {
   localStorage.removeItem("authToken");
-}
-
-export function logout() {
-  const revalidator = useRevalidator();
-  removeToken();
-  revalidator.revalidate();
-  return true;
 }
